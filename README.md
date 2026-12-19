@@ -4,9 +4,9 @@
 
 JVMBOT is a personal engineering portfolio by **JamScripts / JVMM3R**. It starts with a LAFVIN two-wheel robot and grows toward a Raspberry Pi managed platform with diagnostics, controlled commands, telemetry, and documented recovery.
 
-**Current checkpoint (2026-11-04):** the assembled robot accepts serial movement commands from the laptop, and the builder has now confirmed **Raspberry Pi → Arduino USB serial → both motors forward** using Pi console command `W`. This is builder-reported evidence, not a benchmark or captured independent test. The exact original uploaded firmware and raw recordings still need archiving.
+**Current checkpoint (2026-12-19):** the Pi boots into a working local diagnostics stack, and the Arduino returned a fresh acknowledgement after a USB disconnect and reconnect. The [cockpit and recovery milestone](docs/milestones/2026-12-19-cockpit-and-usb-recovery.md) separates what was observed from what still needs testing.
 
-**Next checkpoint:** preserve the working firmware, demonstrate a motor-side command-expiry watchdog with wheels raised, then test hold-to-drive controls. Portable Pi power and measured enclosure fit remain planned.
+**Next checkpoint:** publish Pi health and controller evidence through a read-only ROS 2 bridge and record a disconnect/recovery demo. Motor-side stop verification and hold-to-drive remain separate milestones.
 
 ## What works and what is planned
 
@@ -17,7 +17,10 @@ JVMBOT is a personal engineering portfolio by **JamScripts / JVMM3R**. It starts
 | Both motors turning | Builder-confirmed | Builder reported both wheels spinning |
 | Serial keyboard movement | Builder-confirmed | Builder reported the command exercise worked |
 | Raspberry Pi foundation and software prototypes | Historical record | [Source and evidence limits](docs/EVIDENCE.md); source/tests not yet imported |
-| Pi-to-R3 physical control | Builder-confirmed forward movement | `W` in Pi Python controller moved both wheels; [milestone log](docs/milestones/2026-11-04-pi-forward-confirmed.md). Independent link-loss tests remain planned |
+| Pi-to-R3 physical control | Builder-confirmed forward movement | `W` in Pi Python controller moved both wheels; [milestone log](docs/milestones/2026-11-04-pi-forward-confirmed.md). The December USB test verifies serial recovery, not link-loss motor safety |
+| Violet Pulse telemetry, boot, and local checkup | Builder-confirmed | [December cockpit milestone](docs/milestones/2026-12-19-cockpit-and-usb-recovery.md); exact AI path for Investigate not captured |
+| Arduino USB disconnect and recovery | Builder-confirmed | Fresh firmware reply after reconnect; no physical stop claim |
+| ROS 2 diagnostics bridge | Planned | Publish and record real telemetry, without sending drive commands |
 | Phone control / Command City telemetry | Planned | Authentication, stale-state handling, and real-device tests required |
 | Autonomous navigation / AI control / JVMGuard enforcement on robot | Planned | No operational claim yet |
 
@@ -52,6 +55,7 @@ The AI proposes; deterministic controls authorize. A dashboard is not an indepen
 
 - [Progress and completed checkpoints](docs/PROGRESS.md)
 - [2026-11-04: Pi physically drives motors, evidence and limits](docs/milestones/2026-11-04-pi-forward-confirmed.md)
+- [2026-12-19: Local diagnostics and Arduino USB recovery](docs/milestones/2026-12-19-cockpit-and-usb-recovery.md)
 - [Roadmap and acceptance criteria](ROADMAP.md)
 - [Hardware inventory and wiring verification](hardware/README.md)
 - [Upload troubleshooting case study](docs/runbooks/ARDUINO_UPLOAD.md)
